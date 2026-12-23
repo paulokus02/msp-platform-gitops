@@ -1,0 +1,9 @@
+app:
+  name: beta-api
+  args:
+    - "-listen=:8080"
+    - "-text=Welcome to Client Beta MSP Portal (Crunchy PGO + MongoDB + Traefik)!"
+postgres:
+  name: beta-postgres
+traefik:
+  host: beta.msp.localhost

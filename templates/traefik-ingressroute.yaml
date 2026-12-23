@@ -1,0 +1,15 @@
+{{- if .Values.traefik.enabled }}
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: {{ .Values.app.name }}-route
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`{{ .Values.traefik.host }}`)
+      kind: Rule
+      services:
+        - name: {{ .Values.app.name }}
+          port: 80
+{{- end }}

@@ -1,0 +1,33 @@
+global:
+  security:
+    allowInsecureImages: true
+
+app:
+  name: core-api
+  replias: 1
+  image: hashicorp/http-echo:1.0.0
+  args:
+    - "-listen=:8080"
+    - "-text=Hello from Core API backed by Crunchy PGO, MongoDB & Traefik!"
+  port: 8080
+
+postgres:
+  enabled: true
+  name: app-postgres
+  postgresVersion: 17
+  instances: 1
+  storageSize: 2Gi
+
+mongodb:
+  enabled: true
+  image:
+    repository: bitnamilegacy/mongodb
+    tag: 8.0.4-debian-12-r0
+  auth:
+    enabled: false
+  persistence:
+    size: 2Gi
+
+traefik:
+  enabled: true
+  host: app.localhost

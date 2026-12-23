@@ -1,0 +1,28 @@
+{{- if .Values.postgres.enabled }}
+apiVersion: postgres-operator.crunchydata.com/v1beta1
+kind: PostgresCluster
+metadata:
+  name: {{ .Values.postgres.name }}
+spec:
+  postgresVersion: {{ .Values.postgres.postgresVersion }}
+  instances:
+    - name: instance1
+      replicas: {{ .Values.postgres.instances }}
+      dataVolumeClaimSpec:
+        accessModes:
+          - "ReadWriteOnce"
+        resources:
+          requests:
+            storage: {{ .Values.postgres.storageSize }}
+  backups:
+    pgbackrest:
+      repos:
+        - name: repo1
+          volume:
+            volumeClaimSpec:
+              accessModes:
+                - "ReadWriteOnce"
+              resources:
+                requests:
+                  storage: 2Gi
+{{- end }}

@@ -1,0 +1,9 @@
+app:
+  name: alpha-api
+  args:
+    - "-listen=:8080"
+    - "-text=Welcome to Client Alpha MSP Portal (Crunchy PGO + MongoDB + Traefik)!"
+postgres:
+  name: alpha-postgres
+traefik:
+  host: alpha.msp.localhost
