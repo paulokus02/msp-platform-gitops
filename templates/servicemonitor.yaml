@@ -1,0 +1,12 @@
+apiVersion: monitoring.core.prometheus.io/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ .Values.app.name }}-monitor
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Values.app.name }}
+  endpoints:
+    - path: /metrics
+      targetPort: {{ .Values.app.port }}
+      interval: 15s
