@@ -1,5 +1,5 @@
 {{- if .Values.postgres.enabled }}
-apiVersion: https://crunchydata.com
+apiVersion: postgres-operator.crunchydata.com/v1beta1
 kind: PostgresCluster
 metadata:
   name: {{ .Values.postgres.name }}
