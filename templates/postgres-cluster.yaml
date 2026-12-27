@@ -5,6 +5,10 @@ metadata:
   name: {{ .Values.postgres.name }}
 spec:
   postgresVersion: {{ .Values.postgres.postgresVersion }}
+  databaseInitSQL: {
+    name: {{ .Values.postgres.name }}-init-sql
+    key: init.sql
+  }
   instances:
     - name: instance1
       replicas: {{ .Values.postgres.instances }}
@@ -25,4 +29,13 @@ spec:
               resources:
                 requests:
                   storage: 2Gi
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.postgres.name }}-init-sql
+data:
+  init.sql: |
+    CREATE EXTENSION IF NOT EXISTS vector;
+    GRANT ALL ON SCHEMA public TO PUBLIC;
 {{- end }}
