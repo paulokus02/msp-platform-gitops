@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: msp-client-onboarding
+  namespace: argocd
+spec:
+  generators:
+    - git:
+        repoURL: https://github.com/paulokus02/msp-platform-gitops.git
+        revision: HEAD
+        directories:
+          - path: tenants/*
+  template:
+    metadata:
+      name: 'tenant-{{path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/paulokus02/msp-platform-gitops.git
+        targetRevision: HEAD
+        path: .
+        helm:
+          valueFiles:
+            - values.yaml
+            - '{{path}}/values.yaml'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'tenant-{{path.basename}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
