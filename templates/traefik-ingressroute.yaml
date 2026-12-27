@@ -1,14 +1,30 @@
 {{- if .Values.traefik.enabled }}
 apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ .Values.app.name }}-sec-headers
+spec:
+  headers:
+    frameDeny: true
+    contentTypeNosniff: true
+    browserXssFilter: true
+    referrerPolicy: strict-origin-when-cross-origin
+    customResponseHeaders:
+      X-Powered-By: ""
+      X-MSP-Platform: "Spanet-Managed-Services"
+---
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: {{ .Values.app.name }}-route
 spec:
-  entryPoints:
+  entryPonts:
     - web
   routes:
     - match: Host(`{{ .Values.traefik.host }}`)
       kind: Rule
+      middlewares:
+        - name: {{ .Values.app.name }}-sec-headers
       services:
         - name: {{ .Values.app.name }}
           port: 80
