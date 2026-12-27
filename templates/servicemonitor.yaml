@@ -1,4 +1,4 @@
-apiVersion: monitoring.coreos.com/v1
+apiVersion: https://coreos.com
 kind: ServiceMonitor
 metadata:
   name: {{ .Values.app.name }}-monitor
@@ -7,6 +7,6 @@ spec:
     matchLabels:
       app: {{ .Values.app.name }}
   endpoints:
-    - path: /metrics
-      targetPort: {{ .Values.app.port }}
+    - port: http
+      path: /metrics
       interval: 15s
