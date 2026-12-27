@@ -1,0 +1,20 @@
+name: MSP GitOps CI/CD
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  validate-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+      - name: Lint Umbrella Helm Chart
+        run: helm lint .
+      - name: Validate Multi-Tenant Values
+        run: |
+          for tenant in tenants/*; do
+            echo "Rendering $tenant..."
+            helm template test . -f values.yaml -f "$tenant/values.yaml" > /dev/null
+          done
