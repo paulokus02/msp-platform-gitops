@@ -1,6 +1,0 @@
-app:
-  name: gamma-api
-postgres:
-  name: gamma-postgres
-traefik:
-  host: gamma.msp.localhost
