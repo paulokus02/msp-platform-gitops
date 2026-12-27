@@ -15,18 +15,31 @@ spec:
       containers:
         - name: {{ .Values.app.name }}
           image: {{ .Values.app.image }}
-          args:
-            {{- toYaml .Values.app.args | nindent 12 }}
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: {{ .Values.app.port }}
-          {{- if .Values.postgres.enabled }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.app.port }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.app.port }}
           env:
+            - name: TENANT_NAME
+              value: {{ .Release.Namespace }}
+            {{- if .Values.mongodb.enabled }}
+            - name: MONGO_URI
+              value: mongodb://{{ .Release.Name }}-mongodb:27017/msp_audit
+            {{- end }}
+            {{- if .Values.postgres.enabled }}
             - name: DB_URI
               valueFrom:
                 secretKeyRef:
                   name: {{ .Values.postgres.name }}-pguser-{{ .Values.postgres.name }}
                   key: uri
-          {{- end }}
+            {{- end }}
 ---
 apiVersion: v1
 kind: Service

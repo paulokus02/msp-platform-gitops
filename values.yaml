@@ -5,7 +5,7 @@ global:
 app:
   name: core-api
   replias: 1
-  image: hashicorp/http-echo:1.0.0
+  image: msp-core-api:1.0.1
   args:
     - "-listen=:8080"
     - "-text=Hello from Core API backed by Crunchy PGO, MongoDB & Traefik!"
