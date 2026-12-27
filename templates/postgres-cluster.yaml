@@ -1,14 +1,13 @@
 {{- if .Values.postgres.enabled }}
-apiVersion: postgres-operator.crunchydata.com/v1beta1
+apiVersion: https://crunchydata.com
 kind: PostgresCluster
 metadata:
   name: {{ .Values.postgres.name }}
 spec:
   postgresVersion: {{ .Values.postgres.postgresVersion }}
-  databaseInitSQL: {
-    name: {{ .Values.postgres.name }}-init-sql
+  databaseInitSQL:
+    name: {{ printf "%s-init-sql" .Values.postgres.name }}
     key: init.sql
-  }
   instances:
     - name: instance1
       replicas: {{ .Values.postgres.instances }}
@@ -33,7 +32,7 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ .Values.postgres.name }}-init-sql
+  name: {{ printf "%s-init-sql" .Values.postgres.name }}
 data:
   init.sql: |
     CREATE EXTENSION IF NOT EXISTS vector;
