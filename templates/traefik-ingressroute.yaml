@@ -18,7 +18,7 @@ kind: IngressRoute
 metadata:
   name: {{ .Values.app.name }}-route
 spec:
-  entryPonts:
+  entryPoints:
     - web
   routes:
     - match: Host(`{{ .Values.traefik.host }}`)
