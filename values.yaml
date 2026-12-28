@@ -5,7 +5,7 @@ global:
 app:
   name: core-api
   replias: 1
-  image: msp-core-api:1.2.0
+  image: msp-core-api:1.2.1
   args:
     - "-listen=:8080"
     - "-text=Hello from Core API backed by Crunchy PGO, MongoDB & Traefik!"
